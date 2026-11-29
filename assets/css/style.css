@@ -184,7 +184,7 @@ img { max-width: 100%; height: auto; }
 .post-meta a { color: var(--accent); }
 .post-h1 { margin: 0; font-size: clamp(28px, 5vw, 36px); line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; }
 .post-desc { margin: 14px 0 0; color: var(--muted); font-size: 17px; }
-.post-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+.post-tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; font-size: 14px; color: var(--muted); }
 
 .prose > :first-child { margin-top: 0; }
 .prose h2 { margin: 2.2em 0 0.9em; padding-bottom: 0.45em; border-bottom: 1px solid var(--line); font-size: 21px; letter-spacing: -0.02em; line-height: 1.4; }
