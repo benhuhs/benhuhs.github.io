@@ -7,8 +7,10 @@ https://benhuhs.github.io
 ## 글 쓰기
 
 1. `_drafts/template.md`를 복사
-2. `_posts/2026-11-21-제목.md` 형식으로 저장
-3. 머리말의 `category`를 아래 slug 중 하나로 지정
+2. 카테고리 폴더 안에 `_posts/<slug>/2026-11-21-제목.md` 형식으로 저장 (예: `_posts/ctf/2026-11-21-제목.md`)
+3. 머리말의 `category`를 저장한 폴더와 같은 slug로 지정
+
+폴더는 정리용이고, 글이 어느 카테고리에 보일지는 머리말의 `category`로 정해진다.
 
 | slug | 카테고리 |
 | --- | --- |
