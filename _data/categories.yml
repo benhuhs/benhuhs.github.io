@@ -17,3 +17,6 @@
 - slug: contest
   name: 공모전 / 자격증
   desc: 대회·자격증 준비 과정과 후기
+- slug: security-news
+  name: 보안이슈
+  desc: X에서 본 보안이슈를 하루 하나씩 정리

@@ -19,11 +19,12 @@
             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <ul class="dd-menu" id="dd-cats" hidden>
-            {% for c in site.data.categories %}{% assign cp = site.categories[c.slug] %}
+            {% assign main_cats = site.data.categories | where_exp: "c", "c.slug != 'security-news'" %}{% for c in main_cats %}{% assign cp = site.categories[c.slug] %}
             <li><a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}"><span>{{ c.name }}</span><span class="mono">{% if cp %}{{ cp | size }}{% else %}0{% endif %}</span></a></li>
             {% endfor %}
           </ul>
         </div>
+        <a href="{{ '/categories/security-news/' | relative_url }}"{% if page.url == '/categories/security-news/' or page.categories.first == 'security-news' %} aria-current="page"{% endif %}>보안이슈</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>소개</a>
       </nav>
       <a class="icon-btn bar-right search-link" href="{{ '/posts/#search' | relative_url }}" aria-label="검색">

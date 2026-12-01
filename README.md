@@ -18,6 +18,7 @@ https://benhuhs.github.io
 | techdocs | 블로그 / 기술문서 |
 | paper | 논문 / 컨퍼런스 |
 | contest | 공모전 / 자격증 |
+| security-news | 보안이슈 |
 
 ## 구조
 

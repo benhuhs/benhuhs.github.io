@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
+{% comment %} 보안이슈(security-news)는 카테고리 목록·최신 기록과 분리해서 별도 칸으로 보여 준다 {% endcomment %}
+{% assign sec_posts = site.categories["security-news"] %}
+{% assign main_cats = site.data.categories | where_exp: "c", "c.slug != 'security-news'" %}
+{% assign main_posts = site.posts | where_exp: "p", "p.categories.first != 'security-news'" %}
 <section class="hero">
   <p class="hero-kicker">보안 실습 · 개발 · 학습 기록</p>
   <h1 class="hero-name">benhuhs</h1>
@@ -8,16 +12,17 @@ layout: default
   <p class="hero-actions">
     <a class="btn btn-fill" href="#recent">최신 기록 보기</a>
     <a class="btn btn-line" href="#archive">카테고리 보기</a>
+    <a class="btn btn-line btn-sec" href="#security"><span class="live-dot" aria-hidden="true"></span>최신 보안이슈{% if sec_posts and sec_posts.size > 0 %}<span class="btn-date mono">{{ sec_posts.first.date | date: "%m.%d" }}</span>{% endif %}</a>
   </p>
 </section>
 
 <section class="section" id="archive" aria-labelledby="archive-h">
   <div class="section-head">
     <h2 id="archive-h">카테고리</h2>
-    <span class="section-meta">카테고리 {{ site.data.categories | size }}개 · 글 {{ site.posts | size }}개</span>
+    <span class="section-meta">카테고리 {{ main_cats | size }}개 · 글 {{ main_posts | size }}개</span>
   </div>
   <ol class="cat-grid">
-    {% for c in site.data.categories %}
+    {% for c in main_cats %}
     {% assign posts = site.categories[c.slug] %}
     <li>
       <a class="cat-card" href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">
@@ -34,15 +39,31 @@ layout: default
 <section class="section" id="recent" aria-labelledby="recent-h">
   <div class="section-head">
     <h2 id="recent-h">최신 기록</h2>
-    {% if site.posts.size > 5 %}<a class="head-link" href="{{ '/posts/' | relative_url }}">모든 기록 보기</a>{% endif %}
+    {% if main_posts.size > 5 %}<a class="head-link" href="{{ '/posts/' | relative_url }}">모든 기록 보기</a>{% endif %}
   </div>
-  {% if site.posts.size > 0 %}
+  {% if main_posts.size > 0 %}
   <ul class="post-list">
-    {% for post in site.posts limit: 5 %}
+    {% for post in main_posts limit: 5 %}
       {% include post-item.html post=post show_cat=true %}
     {% endfor %}
   </ul>
   {% else %}
   <p class="empty">첫 기록 준비 중</p>
+  {% endif %}
+</section>
+
+<section class="section" id="security" aria-labelledby="security-h">
+  <div class="section-head">
+    <h2 id="security-h">최신 보안이슈</h2>
+    <a class="head-link" href="{{ '/categories/security-news/' | relative_url }}">보안이슈 전체 보기</a>
+  </div>
+  {% if sec_posts and sec_posts.size > 0 %}
+  <ul class="post-list">
+    {% for post in sec_posts limit: 5 %}
+      {% include post-item.html post=post %}
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">아직 스크랩한 보안이슈 없음</p>
   {% endif %}
 </section>

@@ -1,7 +1,7 @@
 ---
 title: "글 제목"
 description: "목록과 검색 결과에 보일 한 줄 요약"
-category: ctf          # dev, ctf, bugbounty, techdocs, paper, contest 중 하나
+category: ctf          # dev, ctf, bugbounty, techdocs, paper, contest, security-news 중 하나
 tags: [web, xss]
 ---
 

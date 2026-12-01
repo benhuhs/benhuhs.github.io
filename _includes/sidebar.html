@@ -23,17 +23,34 @@
   </div>
   {% else %}
   {% assign cur = page.slug | default: page.categories.first %}
-  <nav class="side-card side-nav" aria-label="블로그 메뉴">
+  {% assign main_cats = site.data.categories | where_exp: "c", "c.slug != 'security-news'" %}
+  {% assign sec_posts = site.categories["security-news"] %}
+  <div class="side-nav">
+  <nav class="side-card side-menu" aria-label="블로그 메뉴">
     <ul class="nav-top">
       <li><a href="{{ '/posts/' | relative_url }}"{% if page.url == '/posts/' %} aria-current="page"{% endif %}><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>모든 기록</span></a></li>
       <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 19.5c1.2-3.3 3.9-5 7-5s5.8 1.7 7 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>소개</span></a></li>
     </ul>
     <p class="side-label">카테고리</p>
     <ul class="nav-cats">
-      {% for c in site.data.categories %}{% assign cp = site.categories[c.slug] %}
+      {% for c in main_cats %}{% assign cp = site.categories[c.slug] %}
       <li><a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}"{% if cur == c.slug %} aria-current="page"{% endif %}><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2h8a1.5 1.5 0 0 1 1.5 1.5V17A1.5 1.5 0 0 1 19 18.5H5A1.5 1.5 0 0 1 3.5 17Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>{{ c.name }}</span><span class="n mono">{% if cp %}{{ cp | size }}{% else %}0{% endif %}</span></a></li>
       {% endfor %}
     </ul>
   </nav>
+  <section class="side-card side-sec" aria-labelledby="side-sec-h">
+    <p class="side-label" id="side-sec-h"><span class="live-dot" aria-hidden="true"></span>최신 보안이슈</p>
+    {% if sec_posts and sec_posts.size > 0 %}
+    <ul class="sec-list">
+      {% for p in sec_posts limit: 5 %}
+      <li><a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}><time class="mono" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%m.%d" }}</time><span>{{ p.short | default: p.description | default: p.title }}</span></a></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="sec-empty">아직 스크랩한 이슈 없음</p>
+    {% endif %}
+    <a class="sec-more" href="{{ '/categories/security-news/' | relative_url }}"{% if page.layout == 'category' and page.slug == 'security-news' %} aria-current="page"{% endif %}><span>보안이슈 전체 보기</span><span aria-hidden="true">→</span></a>
+  </section>
+  </div>
   {% endif %}
 </aside>

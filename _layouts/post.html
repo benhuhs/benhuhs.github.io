@@ -2,6 +2,12 @@
 layout: default
 ---
 {% assign c = site.data.categories | where: "slug", page.categories.first | first %}
+{% if page.categories.first == "security-news" %}{% assign nav_posts = site.categories["security-news"] %}{% else %}{% assign nav_posts = site.posts | where_exp: "p", "p.categories.first != 'security-news'" %}{% endif %}
+{% assign newer = nil %}{% assign older = nil %}
+{% for p in nav_posts %}{% if p.url == page.url %}
+  {% unless forloop.first %}{% assign i = forloop.index0 | minus: 1 %}{% assign newer = nav_posts[i] %}{% endunless %}
+  {% unless forloop.last %}{% assign i = forloop.index0 | plus: 1 %}{% assign older = nav_posts[i] %}{% endunless %}
+{% endif %}{% endfor %}
 <article class="post">
   <a class="back" href="{% if c %}{{ '/categories/' | append: c.slug | append: '/' | relative_url }}{% else %}{{ '/posts/' | relative_url }}{% endif %}" data-back>← 돌아가기</a>
   <header class="post-head">
@@ -16,16 +22,24 @@ layout: default
     {% endif %}
   </header>
 
+  {% if page.x_url %}
+  <a class="x-card" href="{{ page.x_url }}" rel="noopener" target="_blank">
+    <span class="x-mark" aria-hidden="true">X</span>
+    <span class="x-text"><strong>X 원문 보기</strong><span class="mono">@{{ page.x_author }}{% if page.x_date %} · {{ page.x_date }}{% endif %}</span></span>
+    <span class="x-go" aria-hidden="true">↗</span>
+  </a>
+  {% endif %}
+
   <div class="prose">
     {{ content }}
   </div>
 
   <nav class="post-nav" aria-label="이전 글, 다음 글">
-    {% if page.previous %}
-    <a class="prev" href="{{ page.previous.url | relative_url }}"><span>이전 글</span>{{ page.previous.title }}</a>
+    {% if older %}
+    <a class="prev" href="{{ older.url | relative_url }}"><span>이전 글</span>{{ older.title }}</a>
     {% else %}<span></span>{% endif %}
-    {% if page.next %}
-    <a class="next" href="{{ page.next.url | relative_url }}"><span>다음 글</span>{{ page.next.title }}</a>
+    {% if newer %}
+    <a class="next" href="{{ newer.url | relative_url }}"><span>다음 글</span>{{ newer.title }}</a>
     {% endif %}
   </nav>
 </article>
